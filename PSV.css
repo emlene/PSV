@@ -1,0 +1,269 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.sub-header {
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    background-color: #de6021;
+}
+
+.sub-header img {
+  float: left;
+  padding: 10px;
+  width: 100px;
+  height: 100px;
+}
+
+.sub-header h1 {
+  position: flex;
+  float: left;
+  padding: 10px;
+  color: #000105;
+  -webkit-text-stroke: 1px #fff;
+  font-size: 42px;
+
+}
+
+body {
+  min-height: 100%;
+  width: 100%;
+  background: url('PSULogo.png') no-repeat;
+  background-size: cover;
+  background-position: absolute;
+}
+
+.top-content {
+  width: 100%;
+  margin: 10px 5px;
+  padding: 20px;
+  background-size: cover;
+  background-color: #de6021;
+}
+
+.second-content {
+  display: flex;
+  width: 100%;
+  margin: 5px 5px;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, .7);
+  backdrop-filter: blur(5px);
+  justify-content: space-between;
+}
+
+.BSA, .BSES, .BSE {
+  border: 5px solid #de6021;
+  padding: 20px;
+  width: 30%;
+  margin: 20px auto;
+  background-image: url('BG.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.third-content {
+  width: 100%;
+  margin: 5px 10px;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, .5);
+  backdrop-filter: blur(5px);
+}
+
+.top-content p {
+  color: #000105;
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 50px; 
+}
+
+.top-content h1 {
+  color: #000105;
+  -webkit-text-stroke: .5px #fff;
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 50px; 
+  font-size: 50;
+}
+
+.second-content .BSA p {
+  color: #000105;
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 50px; 
+}
+
+.BSA a, .BSES a, .BSE a {
+  color: #000105;
+  display: flex;
+  justify-content: center; 
+  align-items: center; 
+  height: 300px;
+  width: 33%; 
+  text-decoration: none;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.third-content p {
+  color: #000105;
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 200px; 
+}
+
+.third-content h1 {
+  color: #FBAE3B;
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 200px; 
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, .5);
+  backdrop-filter: blur(50px);
+  z-index: -1;
+  justify-content: flex-end;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .3));
+  transition: .3s;
+}
+
+.header:hover::after{
+  left: 100%;
+}
+
+#check {
+  display: none;
+}
+
+.icons {
+  position: absolute;
+  right: 5%;
+  font-size: 2.8rem;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.navbar a:hover {
+  background-color: #555;
+  color: #fff;
+}
+
+.navbar a.active {
+  background-color: #04AA6D;
+  color: darkred;
+  font-weight: bold;
+}
+
+/*resposive control*/
+
+@media (max-width: 3000px) {
+  .header { 
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 100;
+  }
+
+  .header p {
+    display: none;
+  }
+  .icons {
+    display: none;
+  }
+  .icons #close-icon {
+    display: none;
+  }
+  .navbar a {
+    font-size: 1.15rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 2.5rem;
+    text-align: right;
+  }
+}
+
+@media (max-width: 900px) {
+  .header p {
+    display: block;
+    padding-right: 7%;
+    font-size: 24px;
+    font-weight: 500;
+    color: #fff;
+  }
+  .icons { 
+    display: block;
+  }
+  #check:checked~.icons #menu-icon {
+    display: none;
+  }
+  #check:checked~.icons #close-icon {
+    display: block;
+  }
+  .navbar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: rgba(0, 0, 0, .1);
+    backdrop-filter: blur(50px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+    overflow: hidden;
+    transition: .3s ease;  
+  }
+  #check:checked~.navbar {
+    height: 17.7rem;
+  }
+  .navbar a {
+    display: block;
+    font-size: 1.1rem;
+    margin: 1.5rem 0;
+    text-align: center;
+    transform: translateY(-50px);
+    transition: .3s ease;
+  }
+  #check:checked~.navbar a {
+    transform: translateY(0px);
+  }  
+}
+
